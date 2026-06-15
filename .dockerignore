@@ -1,0 +1,23 @@
+# ============================================================
+# .dockerignore — Files to EXCLUDE from Docker build context
+# This keeps the build fast by not sending node_modules to Docker
+# ============================================================
+node_modules
+*/node_modules
+**/node_modules
+
+# SQLite database files (created at runtime)
+**/*.db
+**/data/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+.env.local
+
+# Git
+.git
+.gitignore

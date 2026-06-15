@@ -1,0 +1,26 @@
+{
+  "name": "microservices-project",
+  "version": "1.0.0",
+  "description": "Complete Node.js Microservices E-Commerce System",
+  "main": "start-all.js",
+  "scripts": {
+    "start": "node start-all.js",
+    "dev": "nodemon start-all.js",
+    "install:all": "npm install && cd api-gateway && npm install && cd ../user-service && npm install && cd ../product-service && npm install && cd ../order-service && npm install && cd ../payment-service && npm install && cd ../notification-service && npm install && cd ..",
+    "clean": "find . -name '*.db' -not -path './node_modules/*' -delete && echo 'Databases cleared'"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "express": "^4.18.2",
+    "axios": "^1.6.7",
+    "morgan": "^1.10.0",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^7.1.5",
+    "http-proxy-middleware": "^2.0.6"
+  },
+  "keywords": ["microservices", "nodejs", "express", "sqlite", "jwt"],
+  "author": "You",
+  "license": "MIT"
+}

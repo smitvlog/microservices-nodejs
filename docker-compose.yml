@@ -1,0 +1,68 @@
+# ============================================================
+# docker-compose.yml — Microservices Development Stack
+# ============================================================
+#
+# This file defines the complete development environment.
+#
+# Services:
+#   - app           : All 6 Node.js microservices (single container)
+#
+# Usage:
+#   docker compose up --build          # Build and start
+#   docker compose up -d               # Start in background (detached)
+#   docker compose logs -f             # Stream live logs
+#   docker compose down                # Stop all containers
+#   docker compose down -v             # Stop + delete volumes
+#
+# After starting, test with:
+#   chmod +x test-api.sh && ./test-api.sh
+# ============================================================
+
+services:
+
+  # ──────────────────────────────────────────────
+  # MAIN APP — All 6 microservices in one container
+  # ──────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: microservices-app
+    ports:
+      - "4000:3000"   # API Gateway  → access via localhost:4000
+      - "4001:3001"   # User Service → access via localhost:4001
+      - "4002:3002"   # Product Service
+      - "4003:3003"   # Order Service
+      - "4004:3004"   # Payment Service
+      - "4005:3005"   # Notification Service
+    environment:
+      - NODE_ENV=production
+      - JWT_SECRET=microservices_super_secret_key_2024
+      - PRODUCT_SERVICE_URL=http://localhost:3002
+      - USER_SERVICE_URL=http://localhost:3001
+    volumes:
+      # Persist SQLite databases so data survives container restarts
+      - user-data:/app/user-service/data
+      - product-data:/app/product-service/data
+      - order-data:/app/order-service/data
+      - payment-data:/app/payment-service/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+# ──────────────────────────────────────────────
+# NAMED VOLUMES — Persist data across restarts
+# ──────────────────────────────────────────────
+volumes:
+  user-data:
+    driver: local
+  product-data:
+    driver: local
+  order-data:
+    driver: local
+  payment-data:
+    driver: local
